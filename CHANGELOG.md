@@ -5,6 +5,15 @@ version may need you to do something when upgrading; minor and patch versions ne
 
 ## [Unreleased]
 
+## [1.1.3] - 2026-11-30
+
+Documentation only. Nothing to do when upgrading.
+
+### Changed
+
+- **A README that shows the app.** Screenshots in light and dark, short clips of logging a workout, building a
+  routine, history and importing, and the technical details moved to the bottom.
+
 ## [1.1.2] - 2026-11-30
 
 A maintenance release. Nothing to do when upgrading.
