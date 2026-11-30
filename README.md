@@ -4,11 +4,18 @@
 [![Docker image](https://github.com/adam-FI01/homelift/actions/workflows/docker.yml/badge.svg)](https://github.com/adam-FI01/homelift/actions/workflows/docker.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-A self-hosted workout tracker made for a home server. HomeLift ships as one small container with an embedded SQLite database, so it runs on a Raspberry Pi as easily as on a desktop, and your training history stays on your own hardware.
+<p align="center"><strong>Log sets with one tap. Keep your training history on your own hardware.</strong></p>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/hero-dark.png">
+  <img src="docs/img/hero-light.png" alt="HomeLift on a phone: routines, logging a set, an exercise's estimated 1-rep max, and monthly stats" width="100%">
+</picture>
+
+A self-hosted workout tracker made for a home server. HomeLift ships as one small container with an embedded SQLite database, so it runs on a Raspberry Pi as easily as on a desktop, and your training history stays on your own hardware. It is built for use in the gym, one-handed, between sets, and works offline as an installed web app.
 
 > **Status:** usable day to day. Log workouts, follow routines, track progress and back up your data.
 
-## Features
+## What it does
 
 - **Install it like an app.** Add HomeLift to your home screen; it opens full screen and loads without a connection. Sets, corrections, notes and finishing a workout done offline wait on the phone and are sent in order when you're back. A banner tells you when a new version is ready.
 - **Log sets with one tap.** Each set is prefilled from the last one, or from last time, with big +/− controls and a rest timer that survives a reload.
@@ -23,6 +30,30 @@ A self-hosted workout tracker made for a home server. HomeLift ships as one smal
 - **Settings.** Default rest with per-exercise overrides, auto-start, sound and vibration, kg or lb, and light, dark or system theme.
 - **Optional PIN.** Off by default. Turn it on in Settings or with `HOMELIFT_PIN`; each device stays unlocked for 30 days. It keeps casual hands out on a home network, and isn't a substitute for keeping the server off the open internet.
 - **Your data.** Download a full backup (database and pictures), a CSV of every set, or a JSON dump at any time.
+
+## See it in action
+
+All of the clips below are recorded from the running app on a phone-sized screen, using made-up demo data.
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/gifs/log-workout.gif" alt="Starting a routine, logging sets with the rest timer, a progression hint for the next exercise, and finishing the workout" width="300"><br><b>Log a workout</b><br>Start a routine, tap to log each set, and the rest timer starts on its own. The next exercise shows a plain-arithmetic hint from last time.</td>
+    <td align="center" width="50%"><img src="docs/gifs/routines.gif" alt="Building a routine by picking exercises and giving it a name" width="300"><br><b>Build routines</b><br>Pick exercises, name the plan, and start it with one tap. Rep ranges and auto progression are optional.</td>
+  </tr>
+  <tr>
+    <td align="center" width="50%"><img src="docs/gifs/history.gif" alt="Opening a past workout, then an exercise's estimated 1-rep max chart" width="300"><br><b>History and progress</b><br>Every past session, and an estimated 1-rep max chart with records for each exercise.</td>
+    <td align="center" width="50%"><img src="docs/gifs/import.gif" alt="Importing a Strong CSV export, matching exercise names, and importing the sets" width="300"><br><b>Import your history</b><br>Bring a Strong, Hevy or FitNotes export across. A dry run shows what will happen, and you match exercise names before anything is saved.</td>
+  </tr>
+</table>
+
+## Screens
+
+Light and dark themes, following the phone's setting or chosen in Settings.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/screens-dark.png">
+  <img src="docs/img/screens-light.png" alt="Home, history, body weight and settings screens" width="100%">
+</picture>
 
 ## Quick start
 
@@ -50,6 +81,20 @@ The database lives in `/data` inside the container. Mount a host folder or volum
 | `JAVA_TOOL_OPTIONS` | tuned   | JVM flags (heap is 75% of the container memory limit) |
 | `LOGGING_STRUCTURED_FORMAT_CONSOLE` | `ecs` | JSON logs (`ecs`, `logstash`, `gelf`); unset for plain text |
 
+---
+
+# Under the hood
+
+Everything below is for people who want to run, hack on or review the code: the tech stack, how it fits together, the development setup, CI and releases.
+
+| Layer    | Choice                                   | Why |
+| -------- | ---------------------------------------- | --- |
+| Frontend | Angular 22 (standalone, signals, zoneless) | Typed, batteries included, small production bundle |
+| Backend  | Spring Boot 4.2 on Java 25, virtual threads | Mature ecosystem, and ready for a GraalVM native image |
+| Storage  | SQLite with Flyway migrations             | No database server to run; one file to back up |
+| Delivery | Multi-stage Docker build, GHCR            | `docker run` and done, on x86 or ARM |
+| Testing  | Unit tests, Playwright end to end, axe accessibility scans | The packaged app is tested at phone size in light and dark mode |
+
 ## Architecture
 
 ```
@@ -62,13 +107,6 @@ The database lives in `/data` inside the container. Mount a host folder or volum
 │        └── JPA / Flyway ──► SQLite  (/data/homelift.db, WAL mode)  │
 └────────────────────────────────────────────────────────────────────┘
 ```
-
-| Layer    | Choice                                   | Why |
-| -------- | ---------------------------------------- | --- |
-| Frontend | Angular 22 (standalone, signals, zoneless) | Typed, batteries included, small production bundle |
-| Backend  | Spring Boot 4.1 on Java 25, virtual threads | Mature ecosystem, and ready for a GraalVM native image |
-| Storage  | SQLite with Flyway migrations             | No database server to run; one file to back up |
-| Delivery | Multi-stage Docker build, GHCR            | `docker run` and done, on x86 or ARM |
 
 Design notes:
 
