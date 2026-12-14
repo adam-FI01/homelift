@@ -5,6 +5,20 @@ version may need you to do something when upgrading; minor and patch versions ne
 
 ## [Unreleased]
 
+## [1.1.4] - 2026-12-14
+
+A maintenance release. Nothing to do when upgrading.
+
+### Security
+
+- **Tomcat 11.0.30.** Picks up upstream fixes for denial-of-service problems in HTTP/2 and WebSocket handling that
+  Spring Boot 4.2.0 does not include yet. HomeLift is meant to stay on a private network, so the risk was low.
+
+### Changed
+
+- **Updated dependencies.** SQLite driver 3.55.0.0, Logback 1.6.8, a build-time CSS parser with a known advisory, and routine test and
+  formatting tool updates. `npm audit` is clean.
+
 ## [1.1.3] - 2026-11-30
 
 Documentation only. Nothing to do when upgrading.
