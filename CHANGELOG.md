@@ -5,6 +5,10 @@ version may need you to do something when upgrading; minor and patch versions ne
 
 ## [Unreleased]
 
+## [1.1.5] - 2026-12-19
+
+A maintenance release. Nothing to do when upgrading.
+
 ### Fixed
 
 - **HTTPS behind a proxy.** HomeLift now trusts `X-Forwarded-Proto` and `X-Forwarded-Host`, so behind Tailscale Serve the
@@ -13,6 +17,7 @@ version may need you to do something when upgrading; minor and patch versions ne
 ### Changed
 
 - **Angular 22.3.3.** Patch updates for the Angular packages and CLI.
+- **Maven wrapper 3.10.3.** Build tooling only.
 
 ## [1.1.4] - 2026-12-14
 
