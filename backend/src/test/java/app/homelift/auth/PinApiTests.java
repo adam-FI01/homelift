@@ -94,6 +94,21 @@ class PinApiTests {
 		assertThat(post("/api/auth/unlock", "{\"pin\":\"2468\"}")).hasStatus(HttpStatus.TOO_MANY_REQUESTS);
 	}
 
+	@Test
+	void sessionCookieIsSecureOnlyWhenTheProxySaysHttps() {
+		MvcTestResult plain = put("/api/auth/pin", "{\"pin\":\"2468\"}");
+		assertThat(plain.getResponse().getHeader("Set-Cookie")).doesNotContain("Secure");
+
+		MvcTestResult proxied = this.mvc.post()
+			.uri("/api/auth/unlock")
+			.header("X-Forwarded-Proto", "https")
+			.contentType(MediaType.APPLICATION_JSON)
+			.content("{\"pin\":\"2468\"}")
+			.exchange();
+		assertThat(proxied).hasStatusOk();
+		assertThat(proxied.getResponse().getHeader("Set-Cookie")).contains("Secure").contains("HttpOnly");
+	}
+
 	private MvcTestResult put(String uri, String json) {
 		return this.mvc.put().uri(uri).contentType(MediaType.APPLICATION_JSON).content(json).exchange();
 	}
