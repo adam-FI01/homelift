@@ -5,6 +5,15 @@ version may need you to do something when upgrading; minor and patch versions ne
 
 ## [Unreleased]
 
+### Fixed
+
+- **HTTPS behind a proxy.** HomeLift now trusts `X-Forwarded-Proto` and `X-Forwarded-Host`, so behind Tailscale Serve the
+  unlock cookie is marked `Secure` as it should be.
+
+### Changed
+
+- **Angular 22.3.3.** Patch updates for the Angular packages and CLI.
+
 ## [1.1.4] - 2026-12-14
 
 A maintenance release. Nothing to do when upgrading.
